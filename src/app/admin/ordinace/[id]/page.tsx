@@ -82,7 +82,7 @@ export default function OrdinaceDetailPage() {
 
   // Members: inline editing
   const [editingMember, setEditingMember] = useState<string | null>(null); // membership_id
-  const [memberEdit, setMemberEdit] = useState({ email: "", role: "", phone: "" });
+  const [memberEdit, setMemberEdit] = useState({ first_name: "", last_name: "", email: "", role: "", phone: "" });
   const [memberSaving, setMemberSaving] = useState(false);
   const [memberError, setMemberError] = useState<string | null>(null);
 
@@ -166,7 +166,7 @@ export default function OrdinaceDetailPage() {
 
   function openMemberEdit(m: Member) {
     setEditingMember(m.membership_id);
-    setMemberEdit({ email: m.email, role: m.role, phone: m.phone ?? "" });
+    setMemberEdit({ first_name: m.first_name, last_name: m.last_name, email: m.email, role: m.role, phone: m.phone ?? "" });
     setMemberError(null);
   }
 
@@ -459,6 +459,20 @@ export default function OrdinaceDetailPage() {
                     <div key={m.membership_id} className="px-5 py-4 flex flex-col gap-3">
                       {editingMember === m.membership_id ? (
                         <div className="flex flex-col gap-3">
+                          <div className="grid md:grid-cols-2 gap-3">
+                            <div>
+                              <label className={labelCls} style={{ color: "var(--ink)" }}>Jméno *</label>
+                              <input value={memberEdit.first_name} maxLength={100} autoComplete="off"
+                                onChange={(e) => setMemberEdit((f) => ({ ...f, first_name: e.target.value }))}
+                                className={inputCls} style={inputStyle} />
+                            </div>
+                            <div>
+                              <label className={labelCls} style={{ color: "var(--ink)" }}>Příjmení *</label>
+                              <input value={memberEdit.last_name} maxLength={100} autoComplete="off"
+                                onChange={(e) => setMemberEdit((f) => ({ ...f, last_name: e.target.value }))}
+                                className={inputCls} style={inputStyle} />
+                            </div>
+                          </div>
                           <div className="grid md:grid-cols-3 gap-3">
                             <div>
                               <label className={labelCls} style={{ color: "var(--ink)" }}>E-mail</label>
@@ -489,7 +503,7 @@ export default function OrdinaceDetailPage() {
                           <div className="flex gap-2 justify-end">
                             <button type="button" onClick={() => setEditingMember(null)}
                               className="text-xs px-3 py-1.5 rounded-lg border" style={{ borderColor: "var(--line)", color: "#6b7f8a" }}>Zrušit</button>
-                            <button type="button" disabled={memberSaving} onClick={() => saveMember(m.user_id)}
+                            <button type="button" disabled={memberSaving || !memberEdit.first_name.trim() || !memberEdit.last_name.trim()} onClick={() => saveMember(m.user_id)}
                               className="text-xs font-semibold px-3 py-1.5 rounded-lg text-white disabled:opacity-40" style={{ background: "var(--cyan)" }}>
                               {memberSaving ? "Ukládám…" : "Uložit"}
                             </button>

@@ -20,6 +20,16 @@ export async function PATCH(req: NextRequest, { params }: Params) {
 
   if (!membership) return NextResponse.json({ error: "Záznam nebyl nalezen." }, { status: 404 });
 
+  // Validate the name up front so a rejected request changes nothing.
+  const nameUpdate: { first_name?: string; last_name?: string } = {};
+  for (const [key, label] of [["first_name", "Jméno"], ["last_name", "Příjmení"]] as const) {
+    if (body[key] === undefined) continue;
+    const value = typeof body[key] === "string" ? body[key].trim() : "";
+    if (!value) return NextResponse.json({ error: `${label} nesmí být prázdné.` }, { status: 400 });
+    if (value.length > 100) return NextResponse.json({ error: `${label} může mít nejvýše 100 znaků.` }, { status: 400 });
+    nameUpdate[key] = value;
+  }
+
   // Update role
   if (body.role !== undefined) {
     const validRoles = ["owner", "booker", "viewer"];
@@ -47,6 +57,12 @@ export async function PATCH(req: NextRequest, { params }: Params) {
 
     await db.update(dk_users)
       .set({ email: newEmail, updated_at: new Date() })
+      .where(eq(dk_users.id, userId));
+  }
+
+  if (Object.keys(nameUpdate).length) {
+    await db.update(dk_users)
+      .set({ ...nameUpdate, updated_at: new Date() })
       .where(eq(dk_users.id, userId));
   }
 
