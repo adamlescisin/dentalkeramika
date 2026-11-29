@@ -2,6 +2,7 @@
 
 import { useState, FormEvent, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 type Tab = "password" | "magic" | "reset";
@@ -75,6 +76,11 @@ export default function LoginPage() {
         className="w-full max-w-sm bg-white rounded-2xl shadow-sm border p-8"
         style={{ borderColor: "var(--line)" }}
       >
+        <Link href="/" className="flex justify-center mb-6" aria-label="DentálníKeramika — úvodní stránka">
+          <Image src="/logo.webp" alt="DentálníKeramika" width={2000} height={1124} priority
+            style={{ height: 72, width: "auto" }} />
+        </Link>
+
         <h1
           className="text-2xl font-bold mb-6"
           style={{ color: "var(--ink)", fontVariationSettings: "'wdth' 112" }}
