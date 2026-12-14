@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import Script from "next/script";
 import { InteractionFeedback } from "./_components/InteractionFeedback";
+import { ServiceWorkerRegister } from "./_components/ServiceWorkerRegister";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -16,6 +17,20 @@ export const metadata: Metadata = {
     template: "%s — DentálníKeramika",
   },
   description: "Dentální laboratoř — rezervace skenů a celodenního pronájmu technika.",
+  applicationName: "DentálníKeramika",
+  appleWebApp: {
+    capable: true,
+    title: "DK Rezervace",
+    statusBarStyle: "default",
+  },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0697BC",
 };
 
 export default function RootLayout({
@@ -27,6 +42,7 @@ export default function RootLayout({
     <html lang="cs" className={archivo.variable}>
       <body className="min-h-screen">
         <InteractionFeedback />
+        <ServiceWorkerRegister />
         {children}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-Z5L6VKS4XQ"

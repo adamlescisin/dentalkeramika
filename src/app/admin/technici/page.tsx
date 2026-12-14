@@ -69,7 +69,7 @@ export default function AdminTechnici() {
 
   return (
     <AdminShell>
-      <div className="max-w-2xl mx-auto px-6 py-10 flex flex-col gap-6">
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col gap-6">
         <h1 className="text-2xl font-bold" style={{ color: "var(--ink)", fontVariationSettings: "'wdth' 112" }}>Technici</h1>
 
         {/* Add form */}

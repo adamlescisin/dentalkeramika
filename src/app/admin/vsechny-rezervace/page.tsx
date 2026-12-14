@@ -128,7 +128,7 @@ export default async function VsechnyRezervacePage({
 
   return (
     <AdminShell>
-      <div className="px-6 md:px-8 py-10 flex flex-col gap-6">
+      <div className="px-4 sm:px-6 md:px-8 py-6 sm:py-10 flex flex-col gap-6">
         <div>
           <Link href="/admin" className="text-sm" style={{ color: "var(--cyan-deep)" }}>← Zpět na přehled</Link>
           <h1 className="text-2xl font-bold mt-3 mb-1" style={{ color: "var(--ink)", fontVariationSettings: "'wdth' 112" }}>

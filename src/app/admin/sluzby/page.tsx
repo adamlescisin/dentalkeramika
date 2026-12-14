@@ -78,7 +78,7 @@ export default function AdminSluzby() {
 
   return (
     <AdminShell>
-      <div className="max-w-3xl mx-auto px-6 py-10 flex flex-col gap-6">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col gap-6">
         <h1 className="text-2xl font-bold" style={{ color: "var(--ink)", fontVariationSettings: "'wdth' 112" }}>Služby</h1>
 
         {/* Add form */}

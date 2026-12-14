@@ -96,7 +96,7 @@ export default function AdminOrdinace() {
 
   return (
     <AdminShell>
-      <div className="max-w-3xl mx-auto px-6 py-10 flex flex-col gap-6">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col gap-6">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold mb-1" style={{ color: "var(--ink)", fontVariationSettings: "'wdth' 112" }}>Ordinace</h1>

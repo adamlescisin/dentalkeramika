@@ -62,7 +62,7 @@ export default async function AdminPage() {
 
   return (
     <AdminShell>
-      <div className="px-8 py-10 flex flex-col gap-10">
+      <div className="px-4 sm:px-8 py-6 sm:py-10 flex flex-col gap-10">
 
         {/* Summary tiles */}
         <div>

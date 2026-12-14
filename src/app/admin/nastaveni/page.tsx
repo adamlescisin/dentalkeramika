@@ -92,7 +92,7 @@ export default function AdminNastaveni() {
 
   return (
     <AdminShell>
-      <div className="max-w-xl mx-auto px-6 py-10 flex flex-col gap-6">
+      <div className="max-w-xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col gap-6">
         <div>
           <h1 className="text-2xl font-bold mb-1" style={{ color: "var(--ink)", fontVariationSettings: "'wdth' 112" }}>Nastavení</h1>
           <p className="text-sm" style={{ color: "#6b7f8a" }}>Globální pravidla rezervačního systému.</p>

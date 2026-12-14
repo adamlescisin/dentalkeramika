@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useState } from "react";
 
 const NAV: ({ href: string; label: string; exact?: boolean } | null)[] = [
   { href: "/admin",              label: "Přehled",              exact: true },
@@ -20,6 +20,18 @@ const NAV: ({ href: string; label: string; exact?: boolean } | null)[] = [
 
 export function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  // The menu is open only for the route it was opened on, so navigating closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const menuOpen = openOn === pathname;
+  const setMenuOpen = (open: boolean) => setOpenOn(open ? pathname : null);
+
+  // Lock page scroll while the mobile menu is open.
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
+
+  const current = NAV.find((n) => n && isActive(n.href, n.exact));
 
   function isActive(href: string, exact?: boolean) {
     if (exact) return pathname === href;
@@ -117,40 +129,111 @@ export function AdminShell({ children }: { children: ReactNode }) {
           overflow-y: auto;
         }
 
-        @media (max-width: 640px) {
+        .admin-topbar { display: none; }
+
+        @media (max-width: 768px) {
           .admin-shell { flex-direction: column; }
-          .admin-sidebar {
-            width: 100%;
-            height: auto;
-            position: static;
-            border-right: none;
+          .admin-topbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            height: 56px;
+            padding: 0 8px 0 16px;
+            padding-top: env(safe-area-inset-top);
+            box-sizing: content-box;
+            background: #fff;
             border-bottom: 1px solid var(--line);
           }
-          .admin-sidebar-logo { padding: 14px 16px 10px; }
-          .admin-nav {
-            flex-direction: row;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            padding: 4px 8px;
-            scrollbar-width: none;
+          .admin-topbar-brand {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            flex: 1;
+            text-decoration: none;
           }
-          .admin-nav::-webkit-scrollbar { display: none; }
-          .admin-nav-item {
+          .admin-topbar-brand b {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink);
+            font-variation-settings: 'wdth' 112;
+            letter-spacing: -0.01em;
+          }
+          .admin-topbar-brand small {
+            font-size: 12px;
+            color: var(--cyan-deep);
+            font-weight: 600;
             white-space: nowrap;
-            border-left: none;
-            border-bottom: 3px solid transparent;
-            padding: 6px 10px;
+            overflow: hidden;
+            text-overflow: ellipsis;
           }
-          .admin-nav-item.active {
-            border-left-color: transparent;
-            border-bottom-color: var(--cyan);
+          .admin-burger {
+            width: 44px;
+            height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--ink);
+            cursor: pointer;
           }
-          .admin-nav-sep { display: none; }
-          .admin-sidebar-footer { padding: 8px 16px 10px; border-top: none; }
+          .admin-burger[aria-expanded="true"] {
+            background: var(--porcelain);
+            border-color: var(--cyan);
+            color: var(--cyan-deep);
+          }
+          .admin-sidebar {
+            display: none;
+            position: fixed;
+            top: calc(57px + env(safe-area-inset-top));
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: auto;
+            height: auto;
+            z-index: 39;
+            border-right: none;
+            padding-bottom: env(safe-area-inset-bottom);
+            box-shadow: 0 12px 24px rgba(35, 50, 61, 0.12);
+          }
+          .admin-sidebar.open { display: flex; }
+          .admin-sidebar-logo { display: none; }
+          .admin-nav { padding: 8px 0; }
+          .admin-nav-item {
+            padding: 14px 20px;
+            font-size: 16px;
+          }
+          .admin-sidebar-footer { padding: 16px 20px 24px; }
+          .admin-logout { font-size: 15px; padding: 6px 0; }
+          .admin-content { overflow-x: hidden; }
         }
       `}</style>
       <div className="admin-shell">
-        <aside className="admin-sidebar">
+        <header className="admin-topbar">
+          <Link href="/admin" className="admin-topbar-brand">
+            <b>DK Admin</b>
+            <small>{current?.label ?? "Administrace"}</small>
+          </Link>
+          <button
+            type="button"
+            className="admin-burger"
+            aria-label={menuOpen ? "Zavřít menu" : "Otevřít menu"}
+            aria-expanded={menuOpen}
+            aria-controls="admin-sidebar"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            ) : (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            )}
+          </button>
+        </header>
+        <aside id="admin-sidebar" className={`admin-sidebar${menuOpen ? " open" : ""}`}>
           <div className="admin-sidebar-logo">
             <Link href="/admin">DK Admin</Link>
             <span>Administrace</span>
@@ -163,6 +246,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
+                  onClick={() => setMenuOpen(false)}
                   className={`admin-nav-item${isActive(item.href, item.exact) ? " active" : ""}`}
                 >
                   {item.label}

@@ -274,7 +274,7 @@ export default function OrdinaceDetailPage() {
 
   return (
     <AdminShell>
-      <div className="max-w-4xl mx-auto px-6 py-10 flex flex-col gap-6">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col gap-6">
 
         {/* Back link */}
         <a href="/admin/ordinace" className="text-sm font-medium flex items-center gap-1.5 w-fit"
