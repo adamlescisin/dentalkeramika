@@ -282,8 +282,8 @@ export default function HomePage() {
             <p className="text-sm font-bold" style={{ color: "#fff", letterSpacing: "0.01em" }}>Klientský portál</p>
             <div className="flex flex-col gap-3 text-sm">
               <Link href="/prihlasit" style={{ color: "#c8d8e0" }} className="hover:text-white transition-colors">Přihlášení</Link>
-              <Link href="/rezervace" style={{ color: "#c8d8e0" }} className="hover:text-white transition-colors">Rezervace skenu</Link>
-              <Link href="/portal/rezervace" style={{ color: "#c8d8e0" }} className="hover:text-white transition-colors">Moje rezervace</Link>
+              <Link href="/rezervace" style={{ color: "#c8d8e0" }} className="hover:text-white transition-colors">Nová rezervace</Link>
+              <Link href="/portal/rezervace" style={{ color: "#c8d8e0" }} className="hover:text-white transition-colors">Termíny</Link>
               <Link href="/portal/profil" style={{ color: "#c8d8e0" }} className="hover:text-white transition-colors">Údaje ordinace</Link>
             </div>
           </div>
