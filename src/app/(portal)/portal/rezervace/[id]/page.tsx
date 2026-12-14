@@ -109,7 +109,7 @@ export default async function ReservaceDetailPage({
         </div>
 
         {/* Details card */}
-        <div className="bg-white rounded-xl border divide-y overflow-hidden" style={{ borderColor: "var(--line)" }}>
+        <div className="bg-white rounded-xl border divide-y divide-[var(--line)] overflow-hidden" style={{ borderColor: "var(--line)" }}>
           {[
             ["Termín", fmt(new Date(r.starts_at), { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })],
             ["Délka", `${service.duration_min} min`],
@@ -128,7 +128,7 @@ export default async function ReservaceDetailPage({
         {/* Requester */}
         <div>
           <h2 className="text-sm font-semibold mb-2" style={{ color: "var(--ink)" }}>Objednatel</h2>
-          <div className="bg-white rounded-xl border divide-y overflow-hidden" style={{ borderColor: "var(--line)" }}>
+          <div className="bg-white rounded-xl border divide-y divide-[var(--line)] overflow-hidden" style={{ borderColor: "var(--line)" }}>
             {[
               ["Jméno", creatorName],
               ["E-mail", creator?.email ?? "—"],
@@ -174,7 +174,7 @@ export default async function ReservaceDetailPage({
         {events.length > 0 && (
           <div>
             <h2 className="text-sm font-semibold mb-2" style={{ color: "var(--ink)" }}>Historie</h2>
-            <div className="bg-white rounded-xl border divide-y overflow-hidden" style={{ borderColor: "var(--line)" }}>
+            <div className="bg-white rounded-xl border divide-y divide-[var(--line)] overflow-hidden" style={{ borderColor: "var(--line)" }}>
               {events.map((ev) => (
                 <div key={ev.id} className="flex items-start gap-3 px-5 py-3">
                   <span className="text-xs w-36 shrink-0 pt-0.5" style={{ color: "#6b7f8a" }}>

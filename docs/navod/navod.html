@@ -87,14 +87,26 @@
   .mock .sm { font-size: 8pt; color: var(--muted); }
   .svc td { padding: 1.8mm 4mm; }
   .code { display: inline-block; background: var(--cyan); color: #fff; font-weight: 700; font-size: 8.5pt; border-radius: 4px; padding: 0 2mm; }
+
+  /* ── Screenshots ── */
+  .shot { margin: 3mm 0 4mm; }
+  .shot img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 1.5mm 4mm rgba(35,50,61,.10); }
+  .shot .cap { font-size: 8pt; color: var(--muted); margin-top: 1.8mm; }
+  .shot .cap b { color: var(--cyan-deep); }
+  .two { display: flex; gap: 6mm; align-items: flex-start; }
+  .two > .txt { flex: 1; min-width: 0; }
+  .two > .shot { margin-top: 0; flex-shrink: 0; }
+  .pair { display: flex; gap: 5mm; align-items: flex-start; }
+  .pair > .shot { flex: 1; min-width: 0; }
+  .demo { font-size: 7.6pt; color: #9aacb8; margin-top: 1mm; }
 </style>
 </head>
 <body>
 
-<!-- ═════════════ PAGE 1 ═════════════ -->
 <section class="page">
-  <div class="head"><img src="logo.webp" alt="DentálníKeramika"><span>Návod pro uživatele</span></div>
+  <div class="head"><img src="logo.webp" alt=""><span>Návod pro uživatele</span></div>
   <div class="body">
+
     <div class="hero">
       <h1>Rezervace mobilního skenování –<br>stručný návod</h1>
       <p>Jak se zaregistrovat, přihlásit, objednat termín, změnit nebo zrušit rezervaci a spravovat adresy a uživatele ordinace.</p>
@@ -105,163 +117,180 @@
       <div><b>3</b>Nová rezervace</div>
       <div><b>4</b>Přehled, změna a zrušení rezervace</div>
       <div><b>5</b>Správa ordinace – adresy a uživatelé</div>
+      <div><b>?</b>Časté otázky a kontakt</div>
     </div>
-
     <h2><span class="n">1</span>Registrace ordinace</h2>
     <p>Registrace je potřeba provést jen jednou. Účet je veden na <b>ordinaci</b>; k ní se mohou připojit i další členové týmu.</p>
-    <ol class="steps">
-      <li>Otevřete <code>dentalkeramika.cz/registrace</code>.</li>
-      <li><b>Krok 1 – Vytvořit účet:</b> vyplňte jméno, příjmení, pracovní e-mail (bude vaším přihlašovacím jménem), telefon a heslo (alespoň 10 znaků; heslo se kontroluje proti databázím uniklých hesel). Zaškrtněte souhlas se zpracováním osobních údajů a obchodními podmínkami a klikněte na <span class="btn p">Pokračovat</span>.</li>
-      <li><b>Krok 2 – Údaje ordinace:</b> zadejte IČO (název se může doplnit automaticky), název ordinace / praxe, fakturační e-mail a <b>první adresu pro sken</b> – kam má technik přijet (ulice a č. p., město, PSČ, případně přístupovou poznámku, např. „2. patro, parkování ve dvoře“). Klikněte na <span class="btn p">Vytvořit účet</span>.</li>
-      <li>Zobrazí se „Registrace přijata“ a do e-mailu vám přijde <b>ověřovací odkaz</b> – klikněte na něj.</li>
-      <li>Ordinaci poté ručně aktivujeme, <b>obvykle týž pracovní den</b>. Do aktivace jsou rezervace nedostupné.</li>
-    </ol>
-    <div class="box warn"><div class="t">Ordinace už v systému existuje?</div>
-      Pokud systém podle IČO najde stávající ordinaci, nabídne vám připojení k ní. Zaškrtněte „Ano, chci se připojit k existující ordinaci místo vytvoření nové“ – vyhnete se duplicitám.</div>
-    <div class="box info"><div class="t">Tip</div>
-      Použijte e-mail, který pravidelně čtete – chodí na něj potvrzení, připomenutí i odkazy pro přihlášení.</div>
+    <div class="two">
+      <div class="txt">
+        <ol class="steps">
+          <li>Otevřete <code>dentalkeramika.cz/registrace</code>.</li>
+          <li><b>Krok 1 – Vytvořit účet</b> (obr. 1): vyplňte jméno, příjmení, pracovní e-mail (bude vaším přihlašovacím jménem), telefon a heslo (alespoň 10 znaků). Zaškrtněte souhlas s podmínkami a klikněte na <span class="btn p">Pokračovat</span>.</li>
+          <li><b>Krok 2 – Údaje ordinace:</b> zadejte IČO (název se může doplnit automaticky), název ordinace / praxe, fakturační e-mail a <b>první adresu pro sken</b> – kam má technik přijet. Klikněte na <span class="btn p">Vytvořit účet</span>.</li>
+          <li>Zobrazí se „Registrace přijata“ a do e-mailu přijde <b>ověřovací odkaz</b> – klikněte na něj.</li>
+          <li>Ordinaci poté ručně aktivujeme, <b>obvykle týž pracovní den</b>.</li>
+        </ol>
+        <div class="box warn" style="margin-bottom:0"><div class="t">Ordinace už v systému existuje?</div>
+          Pokud systém podle IČO najde stávající ordinaci, nabídne připojení k ní. Zaškrtněte „Ano, chci se připojit k existující ordinaci místo vytvoření nové“.</div>
+      </div>
+      <div class="shot" style="width:56mm"><img src="img/fig-registrace.png" alt=""><div class="cap"><b>Obr. 1</b> – Registrace, krok 1</div></div>
+    </div>
   </div>
   <div class="foot"><span><b>DentálníKeramika s.r.o.</b> · Hartigova 235/31, Praha 3 – Žižkov</span><span>info@dentalkeramika.cz · +420 733 240 842</span></div>
 </section>
 
-<!-- ═════════════ PAGE 2 ═════════════ -->
 <section class="page">
   <div class="head"><img src="logo.webp" alt=""><span>Návod pro uživatele</span></div>
   <div class="body">
+
     <h2><span class="n">2</span>Přihlášení a klientský portál</h2>
-    <p>Přihlašovací stránka: <code>dentalkeramika.cz/prihlasit</code>. Nahoře si vyberete jeden ze tří způsobů:</p>
+    <p>Přihlašovací stránka: <code>dentalkeramika.cz/prihlasit</code>. Nahoře si vyberete jeden ze tří způsobů (obr. 2):</p>
     <table>
       <tr><th>Záložka</th><th>Kdy ji použít</th></tr>
       <tr><td class="k">Heslem</td><td>Znáte e-mail a heslo. Zadejte je a klikněte na <b>Přihlásit se</b>.</td></tr>
-      <tr><td class="k">Odkazem</td><td>Zadejte svůj registrovaný e-mail a klikněte na <b>Odeslat odkaz</b>. Pošleme vám bezpečný odkaz, kterým se přihlásíte jedním klikem (platí 15 minut).</td></tr>
-      <tr><td class="k">Nové heslo</td><td>Zapomněli jste heslo, nebo se přihlašujete poprvé a ještě žádné nemáte. Zadejte e-mail a klikněte na <b>Odeslat odkaz pro obnovu</b> (odkaz platí 60 minut).</td></tr>
+      <tr><td class="k">Odkazem</td><td>Zadejte registrovaný e-mail a klikněte na <b>Odeslat odkaz</b>. Přijde vám odkaz pro přihlášení jedním klikem (platí 15 minut).</td></tr>
+      <tr><td class="k">Nové heslo</td><td>Zapomněli jste heslo, nebo ještě žádné nemáte. Zadejte e-mail a klikněte na <b>Odeslat odkaz pro obnovu</b> (platí 60 minut).</td></tr>
     </table>
-
-    <h3>Nastavení nebo obnova hesla krok za krokem</h3>
-    <ol class="steps">
-      <li>Na přihlašovací stránce otevřete záložku <b>Nové heslo</b> a zadejte svůj e-mail.</li>
-      <li>V e-mailu klikněte na odkaz a zadejte nové heslo (alespoň 10 znaků) dvakrát.</li>
-      <li>Po uložení se vrátíte na přihlášení – přihlaste se novým heslem.</li>
-    </ol>
-    <div class="box bad"><div class="t">Nejde to?</div>
-      Po 5 neúspěšných pokusech během 15 minut se přihlášení dočasně zablokuje (zobrazí se stále stejná hláška „Nesprávný e-mail nebo heslo“). Počkejte chvíli, nebo použijte záložku <b>Odkazem</b>. Zkontrolujte také složku SPAM.</div>
-
-    <h3>Klientský portál – kde co najdete</h3>
-    <p>Po přihlášení se otevře <b>Nástěnka</b>. V levém menu (na mobilu nahoře) jsou tři položky:</p>
-    <div class="figrow">
-      <div class="fig" style="display:flex;flex-direction:column">
-        <div class="side">
-          <div class="on">Nástěnka</div>
-          <div>Rezervace <span class="bdg">3</span></div>
-          <div>Ordinace a účty</div>
-        </div>
-        <div class="cap">Menu klientského portálu</div>
+    <div class="two">
+      <div class="txt">
+        <h3 style="margin-top:2mm">Nastavení nebo obnova hesla</h3>
+        <ol class="steps">
+          <li>Na přihlašovací stránce otevřete záložku <b>Nové heslo</b> a zadejte svůj e-mail.</li>
+          <li>V e-mailu klikněte na odkaz a zadejte nové heslo (alespoň 10 znaků) dvakrát.</li>
+          <li>Po uložení se vrátíte na přihlášení – přihlaste se novým heslem.</li>
+        </ol>
+        <div class="box bad"><div class="t">Nejde to?</div>
+          Po 5 neúspěšných pokusech během 15 minut se přihlášení dočasně zablokuje (hláška je stále „Nesprávný e-mail nebo heslo“). Počkejte chvíli, nebo použijte záložku <b>Odkazem</b>. Zkontrolujte také složku SPAM.</div>
       </div>
-      <table style="margin:0;flex:1">
-        <tr><th>Položka menu</th><th>Co zde najdete</th></tr>
-        <tr><td class="k">Nástěnka</td><td>Váš nejbližší výjezd technika s tlačítky <span class="btn c">Přeložit termín</span> <span class="btn o">Přidat do kalendáře</span> <span class="btn r">Zrušit</span>, další termíny a tlačítko <span class="btn p">+ Nová rezervace</span>.</td></tr>
-        <tr><td class="k">Rezervace</td><td>Stránka <b>Termíny</b> se všemi rezervacemi ordinace (záložky <b>Nadcházející</b> / <b>Minulé</b>). Číslo u položky = počet nadcházejících termínů.</td></tr>
-        <tr><td class="k">Ordinace a účty</td><td>Stránka <b>Profil ordinace</b>: váš účet, fakturační údaje, místa výkonu a tým.</td></tr>
-      </table>
+      <div class="shot" style="width:62mm"><img src="img/fig-prihlaseni.png" alt=""><div class="cap"><b>Obr. 2</b> – Přihlašovací stránka</div></div>
     </div>
   </div>
   <div class="foot"><span><b>DentálníKeramika s.r.o.</b> · Hartigova 235/31, Praha 3 – Žižkov</span><span>info@dentalkeramika.cz · +420 733 240 842</span></div>
 </section>
 
-<!-- ═════════════ PAGE 3 ═════════════ -->
 <section class="page">
   <div class="head"><img src="logo.webp" alt=""><span>Návod pro uživatele</span></div>
   <div class="body">
+
+    <h3 style="margin-top:0;font-size:13pt;color:var(--cyan-deep)">Klientský portál – kde co najdete</h3>
+    <p>Po přihlášení se otevře <b>Nástěnka</b> (obr. 3). V levém menu (na mobilu nahoře) jsou tři položky:</p>
+    <div class="shot"><img src="img/fig-nastenka.png" alt=""><div class="cap"><b>Obr. 3</b> – Nástěnka – levé menu, nejbližší výjezd a tlačítko + Nová rezervace</div></div>
+    <table>
+      <tr><th>Položka menu</th><th>Co zde najdete</th></tr>
+      <tr><td class="k">Nástěnka</td><td>Nejbližší výjezd technika s tlačítky <span class="btn c">Přeložit termín</span> <span class="btn o">Přidat do kalendáře</span> <span class="btn r">Zrušit</span>, přehled dalších termínů a tlačítko <span class="btn p">+ Nová rezervace</span>.</td></tr>
+      <tr><td class="k">Rezervace</td><td>Stránka <b>Termíny</b> se všemi rezervacemi ordinace (záložky <b>Nadcházející</b> / <b>Minulé</b>). Číslo u položky = počet nadcházejících termínů.</td></tr>
+      <tr><td class="k">Ordinace a účty</td><td>Stránka <b>Profil ordinace</b>: váš účet, fakturační údaje, místa výkonu a tým.</td></tr>
+    </table>
+    <p class="demo">Snímky obrazovky v návodu zobrazují smyšlenou ukázkovou ordinaci.</p>
+  </div>
+  <div class="foot"><span><b>DentálníKeramika s.r.o.</b> · Hartigova 235/31, Praha 3 – Žižkov</span><span>info@dentalkeramika.cz · +420 733 240 842</span></div>
+</section>
+
+<section class="page">
+  <div class="head"><img src="logo.webp" alt=""><span>Návod pro uživatele</span></div>
+  <div class="body">
+
     <h2><span class="n">3</span>Nová rezervace</h2>
-    <p>Po přihlášení klikněte na tlačítko <span class="btn p">+ Nová rezervace</span> – najdete ho vpravo nahoře na <b>Nástěnce</b> i na stránce <b>Termíny</b> (menu <b>Rezervace</b>). Formulář můžete otevřít i přímo na adrese <code>dentalkeramika.cz/rezervace</code>.</p>
+    <p>Klikněte na tlačítko <span class="btn p">+ Nová rezervace</span> – je vpravo nahoře na <b>Nástěnce</b> (obr. 3) i na stránce <b>Termíny</b> (obr. 8). Formulář otevřete i přímo na adrese <code>dentalkeramika.cz/rezervace</code>. Formulář má tři kroky: <b>Služba → Termín → Kontakt</b>.</p>
     <ol class="steps">
-      <li><b>Vyberte službu</b> – klikněte na jednu z nabízených služeb. Služby jsou řazeny podle kódu:
-        <table class="svc" style="margin-top:2mm">
-          <tr><td style="width:14mm"><span class="code">A</span></td><td>Skenování v ordinaci – Praha</td></tr>
-          <tr><td><span class="code">B</span></td><td>Skenování do 30 km od Prahy</td></tr>
-          <tr><td><span class="code">C</span></td><td>Skenování do 100 km od Prahy</td></tr>
-          <tr><td><span class="code">D</span></td><td>Celodenní pronájem skeneru s technikem (individuální domluva)</td></tr>
-        </table>
-        Technik za vámi vždy přijede.
-      </li>
-      <li>Pokud má ordinace <b>více míst výkonu</b>, vyberte v rozbalovacím seznamu <b>Ordinace</b>, kde skenování proběhne, a klikněte na <span class="btn p">Vybrat termín →</span>. S jedinou adresou se tento krok přeskočí.</li>
-      <li><b>Vyberte termín:</b> mezi týdny se přepínáte tlačítky <span class="btn o">← Předchozí týden</span> a <span class="btn o">Další týden →</span>. Klikněte na volný čas a pokračujte tlačítkem <span class="btn p">Pokračovat →</span>. Zobrazují se jen termíny, které technik skutečně stihne i s cestou.</li>
-      <li><b>Kontaktní údaje:</b> vyplňte <b>Jméno objednavatele</b> a <b>Telefon</b> (povinné), případně <b>Jméno pacienta</b> a <b>Poznámku pro technika</b> (nepovinné – bez zdravotních údajů).</li>
-      <li>Klikněte na <span class="btn p">Odeslat rezervaci</span>. Zobrazí se <b style="color:var(--ok)">Rezervace potvrzena</b>, nebo – u služeb vyžadujících schválení – <b style="color:var(--warn)">Žádost odeslána</b>. Tlačítkem <span class="btn p">Zpět na nástěnku</span> se vrátíte do portálu, tlačítkem <span class="btn o">Nová rezervace</span> objednáte další termín.</li>
+      <li><b>Vyberte službu</b> (obr. 4) – klikněte na jednu ze služeb. Jsou řazeny podle kódu: <span class="code">A</span> Skenování v ordinaci – Praha, <span class="code">B</span> do 30 km od Prahy, <span class="code">C</span> do 100 km od Prahy, <span class="code">D</span> celodenní pronájem skeneru s technikem. Technik za vámi vždy přijede.</li>
+      <li>Pokud má ordinace <b>více míst výkonu</b>, vyberte v seznamu <b>Ordinace</b>, kde skenování proběhne. Pokračujte tlačítkem <span class="btn p">Vybrat termín →</span>.</li>
     </ol>
+    <div class="shot" style="width:150mm"><img src="img/fig-sluzba.png" alt=""><div class="cap"><b>Obr. 4</b> – Krok 1 – výběr služby a ordinace</div></div>
     <div class="box info"><div class="t">Služba „Vyžaduje schválení“</div>
-      U takto označených služeb je termín závazný až po našem potvrzení – do té doby má stav <span class="badge wa">Čeká na potvrzení</span>. Ozveme se vám e-mailem nebo telefonicky. Potvrzení o rezervaci vám vždy přijde na e-mail.</div>
+      U takto označených služeb (na obr. 4 služba D) je termín závazný až po našem potvrzení – do té doby má stav <span class="badge wa">Čeká na potvrzení</span>. Ozveme se vám e-mailem nebo telefonicky.</div>
   </div>
   <div class="foot"><span><b>DentálníKeramika s.r.o.</b> · Hartigova 235/31, Praha 3 – Žižkov</span><span>info@dentalkeramika.cz · +420 733 240 842</span></div>
 </section>
 
-<!-- ═════════════ PAGE 4 ═════════════ -->
 <section class="page">
   <div class="head"><img src="logo.webp" alt=""><span>Návod pro uživatele</span></div>
   <div class="body">
-    <h2><span class="n">4</span>Přehled, změna a zrušení rezervace</h2>
-    <p>Všechny termíny ordinace najdete v levém menu portálu pod položkou <b>Rezervace</b>. Otevře se stránka <b>Termíny</b> se dvěma záložkami: <b>Nadcházející</b> a <b>Minulé</b> (adresa <code>dentalkeramika.cz/portal/rezervace</code>). Nejbližší termín je zobrazen také na <b>Nástěnce</b>.</p>
-    <div class="fig" style="margin:3mm 0 4mm">
-      <div class="mock">
-        <div class="row"><h4>Termíny</h4><span class="btn p">+ Nová rezervace</span></div>
-        <div style="margin-top:2.5mm"><span class="tabs"><span class="on">Nadcházející</span><span>Minulé</span></span></div>
-        <div class="item">
-          <div class="row"><b>Skenování v ordinaci – Praha</b><span class="badge ok">Potvrzeno</span></div>
-          <div class="sm">út 15. 12. 2026 8:30 · Ordinace Praha 2</div>
-          <div class="sm">Objednal: <span style="color:var(--ink)">Jana Nováková</span></div>
-          <div style="margin-top:1.5mm"><span class="btn o">Detail</span> <span class="btn c">Přeložit</span> <span class="btn r">Zrušit</span></div>
-        </div>
-      </div>
-      <div class="cap">Stránka Termíny (menu Rezervace) – ilustrační náhled</div>
+
+    <ol class="steps" start="3" style="counter-reset: s 2">
+      <li><b>Vyberte termín</b> (obr. 5): mezi týdny se přepínáte tlačítky <b>← Předchozí týden</b> a <b>Další týden →</b>. Klikněte na volný čas (zvýrazní se modře) a pokračujte tlačítkem <span class="btn p">Pokračovat →</span>. Zobrazují se jen časy, které technik skutečně stihne i s cestou.</li>
+      <li><b>Kontaktní údaje</b> (obr. 6): zkontrolujte souhrn, vyplňte <b>Jméno objednavatele</b> a <b>Telefon</b> (povinné), případně <b>Jméno pacienta</b> a <b>Poznámku pro technika</b> (nepovinné – bez zdravotních údajů).</li>
+      <li>Klikněte na <span class="btn p">Odeslat rezervaci</span>. Zobrazí se <b style="color:var(--ok)">Rezervace potvrzena</b> (obr. 7), nebo u služeb se schválením <b style="color:var(--warn)">Žádost odeslána</b>. Potvrzení vám přijde e-mailem.</li>
+    </ol>
+    <div class="pair">
+      <div class="shot"><img src="img/fig-termin.png" alt=""><div class="cap"><b>Obr. 5</b> – Krok 2 – výběr termínu</div></div>
+      <div class="shot"><img src="img/fig-kontakt.png" alt=""><div class="cap"><b>Obr. 6</b> – Krok 3 – kontaktní údaje</div></div>
     </div>
+    <div class="shot" style="width:110mm"><img src="img/fig-potvrzeni.png" alt=""><div class="cap"><b>Obr. 7</b> – Hotovo – rezervace je potvrzena. Zpět na nástěnku nebo další Nová rezervace.</div></div>
+  </div>
+  <div class="foot"><span><b>DentálníKeramika s.r.o.</b> · Hartigova 235/31, Praha 3 – Žižkov</span><span>info@dentalkeramika.cz · +420 733 240 842</span></div>
+</section>
+
+<section class="page">
+  <div class="head"><img src="logo.webp" alt=""><span>Návod pro uživatele</span></div>
+  <div class="body">
+
+    <h2><span class="n">4</span>Přehled, změna a zrušení rezervace</h2>
+    <p>Všechny termíny ordinace najdete v levém menu pod položkou <b>Rezervace</b>. Otevře se stránka <b>Termíny</b> se záložkami <b>Nadcházející</b> a <b>Minulé</b> (obr. 8). U každého termínu jsou tlačítka <span class="btn o">Detail</span> <span class="btn c">Přeložit</span> <span class="btn r">Zrušit</span>. Nejbližší termín je také na Nástěnce (obr. 3).</p>
+    <div class="shot"><img src="img/fig-terminy.png" alt=""><div class="cap"><b>Obr. 8</b> – Menu Rezervace → stránka Termíny</div></div>
     <div class="box warn"><div class="t">Pravidlo 24 hodin</div>
       Termín lze přeložit nebo zrušit v portálu <b>nejpozději 24 hodin před začátkem návštěvy</b>. Pozdější změnu nebo nedostavení se můžeme účtovat dle ceníku – v takovém případě nás prosím kontaktujte telefonicky.</div>
-
-    <h3>Přeložení termínu</h3>
-    <ol class="steps">
-      <li>Na stránce <b>Termíny</b> klikněte u daného termínu na <span class="btn c">Přeložit</span>. Totéž najdete na Nástěnce (<span class="btn c">Přeložit termín</span>) nebo po otevření tlačítkem <span class="btn o">Detail</span>.</li>
-      <li>Tlačítky <b>← Předchozí týden</b> / <b>Další týden →</b> najděte nový volný čas, klikněte na něj a potvrďte tlačítkem <span class="btn p">Potvrdit přeložení</span>.</li>
-      <li>Rezervace zůstává stejná, mění se jen čas. Nový termín vám potvrdíme e-mailem.</li>
-    </ol>
-    <h3>Zrušení rezervace</h3>
-    <ol class="steps">
-      <li>Na stránce <b>Termíny</b> klikněte u termínu na <span class="btn r">Zrušit</span> (nebo v detailu na <b>Zrušit rezervaci</b>).</li>
-      <li>Volitelně uveďte důvod (např. nemoc, dovolená).</li>
-      <li>Potvrďte tlačítkem <span class="btn r">Zrušit rezervaci</span>. Akci nelze vrátit zpět – chcete-li jen jiný čas, použijte raději přeložení. O zrušení vám pošleme e-mail.</li>
-    </ol>
-    <p class="sm" style="font-size:9pt;color:var(--muted)">Tlačítka Přeložit a Zrušit se zobrazují jen u nadcházejících termínů, které ještě nebyly zrušeny.</p>
+    <p style="font-size:9pt;color:var(--muted)">Tlačítka Přeložit a Zrušit se zobrazují jen u nadcházejících termínů, které ještě nebyly zrušeny.</p>
   </div>
   <div class="foot"><span><b>DentálníKeramika s.r.o.</b> · Hartigova 235/31, Praha 3 – Žižkov</span><span>info@dentalkeramika.cz · +420 733 240 842</span></div>
 </section>
 
-<!-- ═════════════ PAGE 5 ═════════════ -->
 <section class="page">
   <div class="head"><img src="logo.webp" alt=""><span>Návod pro uživatele</span></div>
   <div class="body">
+
+    <h3 style="margin-top:0">Přeložení termínu</h3>
+    <ol class="steps">
+      <li>Na stránce <b>Termíny</b> klikněte u termínu na <span class="btn c">Přeložit</span> (nebo na Nástěnce na <span class="btn c">Přeložit termín</span>, případně v Detailu).</li>
+      <li>Nahoře vidíte stávající termín. Tlačítky <b>← Předchozí týden</b> / <b>Další týden →</b> najděte nový volný čas a klikněte na něj (obr. 9).</li>
+      <li>Dole se zobrazí <b>Vybraný termín</b> – potvrďte tlačítkem <span class="btn p">Potvrdit přeložení</span>. Rezervace zůstává stejná, mění se jen čas; nový termín vám potvrdíme e-mailem.</li>
+    </ol>
+    <div class="shot"><img src="img/fig-prelozit.png" alt=""><div class="cap"><b>Obr. 9</b> – Přeložení termínu – výběr nového času a Potvrdit přeložení</div></div>
+    <div class="two">
+      <div class="txt">
+        <h3 style="margin-top:0">Zrušení rezervace</h3>
+        <ol class="steps">
+          <li>Na stránce <b>Termíny</b> klikněte u termínu na <span class="btn r">Zrušit</span> (nebo v Detailu na <b>Zrušit rezervaci</b>).</li>
+          <li>Volitelně uveďte <b>důvod zrušení</b> (např. nemoc, dovolená).</li>
+          <li>Potvrďte tlačítkem <span class="btn r">Zrušit rezervaci</span> (obr. 10). Akci nelze vrátit zpět – chcete-li jen jiný čas, použijte raději přeložení. O zrušení vám pošleme e-mail.</li>
+        </ol>
+      </div>
+      <div class="shot" style="width:70mm"><img src="img/fig-zrusit.png" alt=""><div class="cap"><b>Obr. 10</b> – Zrušení rezervace</div></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>DentálníKeramika s.r.o.</b> · Hartigova 235/31, Praha 3 – Žižkov</span><span>info@dentalkeramika.cz · +420 733 240 842</span></div>
+</section>
+
+<section class="page">
+  <div class="head"><img src="logo.webp" alt=""><span>Návod pro uživatele</span></div>
+  <div class="body">
+
     <h2><span class="n">5</span>Správa ordinace – adresy a uživatelé</h2>
-    <p>V levém menu portálu klikněte na <b>Ordinace a účty</b> (adresa <code>dentalkeramika.cz/portal/profil</code>). Otevře se stránka <b>Profil ordinace</b> s bloky <b>Můj účet</b>, <b>Fakturační údaje</b>, <b>Místa výkonu</b> a <b>Tým</b>. Údaje ordinace, adresy a tým upravuje uživatel s rolí <b>Vlastník</b>; ostatní role je pouze vidí.</p>
-
-    <h3>Fakturační údaje</h3>
-    <ol class="steps">
-      <li>V bloku <b>Fakturační údaje</b> klikněte na <span class="btn o">Upravit</span>.</li>
-      <li>Upravte název ordinace, IČO, DIČ, fakturační e-mail nebo fakturační adresu a klikněte na <span class="btn p">Uložit</span>.</li>
-    </ol>
-
-    <h3>Adresy pro sken (Místa výkonu)</h3>
-    <ol class="steps">
-      <li>V bloku <b>Místa výkonu</b> klikněte na <span class="btn c">+ Přidat místo</span>.</li>
-      <li>Vyplňte <b>název místa, ulici a číslo, město a PSČ</b> (povinné). Volitelně doplňte přístupový pokyn pro technika (např. „3. patro, zvonek Novák“), kontaktní osobu a telefon.</li>
-      <li>Klikněte na <span class="btn p">Přidat místo</span>. Adresa se hned nabízí ve formuláři nové rezervace.</li>
-      <li>Existující adresu změníte tlačítkem <b>Upravit</b> (a <b>Uložit změny</b>), nepotřebnou odeberete tlačítkem <b>Odebrat</b>. Adresu označenou jako <b>Výchozí</b> odebrat nelze.</li>
-    </ol>
-
-    <h3>Uživatelé ordinace (Tým)</h3>
-    <ol class="steps">
-      <li>V bloku <b>Tým</b> klikněte na <span class="btn c">+ Pozvat člena</span>.</li>
-      <li>Zadejte e-mail a vyberte roli. Pokud dotyčný v systému ještě nemá účet, vyplňte i jméno a příjmení.</li>
-      <li>Klikněte na <span class="btn p">Odeslat pozvánku</span>. Kolega dostane e-mail s odkazem (platí 7 dní); po kliknutí se stane členem a stav se změní z <b>Pozván</b> na <b>Aktivní</b>.</li>
-      <li>Člena týmu odeberete tlačítkem <b>Odebrat</b> u jeho jména. Vlastníka odebrat nelze.</li>
-    </ol>
+    <p>V levém menu klikněte na <b>Ordinace a účty</b>. Otevře se stránka <b>Profil ordinace</b> s bloky <b>Můj účet</b>, <b>Fakturační údaje</b>, <b>Místa výkonu</b> a <b>Tým</b> (obr. 11). Údaje ordinace, adresy a tým upravuje uživatel s rolí <b>Vlastník</b>; ostatní role je pouze vidí.</p>
+    <div class="two">
+      <div class="txt" style="font-size:9.8pt">
+        <h3 style="margin-top:0">Fakturační údaje</h3>
+        <ol class="steps">
+          <li>V bloku <b>Fakturační údaje</b> klikněte na <span class="btn c">Upravit</span>.</li>
+          <li>Upravte název, IČO, DIČ, fakturační e-mail nebo adresu a klikněte na <span class="btn p">Uložit</span>.</li>
+        </ol>
+        <h3>Místa výkonu (adresy pro sken)</h3>
+        <ol class="steps">
+          <li>Klikněte na <span class="btn c">+ Přidat místo</span>.</li>
+          <li>Vyplňte <b>název místa, ulici a číslo, město a PSČ</b> (povinné), volitelně přístupový pokyn, kontaktní osobu a telefon.</li>
+          <li>Klikněte na <span class="btn p">Přidat místo</span>. Adresa se hned nabízí ve formuláři rezervace.</li>
+          <li>Adresu změníte tlačítkem <b>Upravit</b>, odeberete tlačítkem <b>Odebrat</b>. Adresu označenou <b>Výchozí</b> odebrat nelze.</li>
+        </ol>
+        <h3>Tým (uživatelé ordinace)</h3>
+        <ol class="steps">
+          <li>Klikněte na <span class="btn c">+ Pozvat člena</span>.</li>
+          <li>Zadejte e-mail a roli; nemá-li dotyčný účet, vyplňte i jméno a příjmení.</li>
+          <li>Klikněte na <span class="btn p">Odeslat pozvánku</span>. Odkaz v e-mailu platí 7 dní; po přijetí se stav změní z <b>Pozván</b> na <b>Aktivní</b>.</li>
+          <li>Člena odeberete tlačítkem <b>Odebrat</b>. Vlastníka odebrat nelze.</li>
+        </ol>
+      </div>
+      <div class="shot" style="width:78mm"><img src="img/fig-profil.png" alt=""><div class="cap"><b>Obr. 11</b> – Profil ordinace (menu Ordinace a účty)</div></div>
+    </div>
     <table>
       <tr><th>Role</th><th>Co může</th></tr>
       <tr><td class="k">Vlastník</td><td>Upravuje údaje ordinace a adresy, spravuje tým, vytváří rezervace.</td></tr>
@@ -272,28 +301,27 @@
   <div class="foot"><span><b>DentálníKeramika s.r.o.</b> · Hartigova 235/31, Praha 3 – Žižkov</span><span>info@dentalkeramika.cz · +420 733 240 842</span></div>
 </section>
 
-<!-- ═════════════ PAGE 6 ═════════════ -->
 <section class="page">
   <div class="head"><img src="logo.webp" alt=""><span>Návod pro uživatele</span></div>
   <div class="body">
-    <h2 style="padding-left:0">Časté otázky</h2>
-    <h3 style="color:var(--cyan-deep)">Nevidím tlačítko „Moje rezervace“.</h3>
-    <p>V novém portálu se tato položka jmenuje <b>Rezervace</b> (levé menu) a otevře stránku <b>Termíny</b> se záložkami Nadcházející / Minulé.</p>
+
+    <h2>Časté otázky</h2>
+    <h3 style="color:var(--cyan-deep)">Nevidím odkaz „Moje rezervace“.</h3>
+    <p>V novém portálu se tato položka jmenuje <b>Rezervace</b> (levé menu) a otevře stránku <b>Termíny</b> se záložkami Nadcházející / Minulé (obr. 8).</p>
     <h3 style="color:var(--cyan-deep)">Kde je tlačítko „Rezervace skenu“?</h3>
     <p>Novou rezervaci vytvoříte tlačítkem <span class="btn p">+ Nová rezervace</span> na Nástěnce nebo na stránce Termíny.</p>
     <h3 style="color:var(--cyan-deep)">Nevidím žádný volný termín.</h3>
     <p>Zkuste jiný týden. Termíny se řídí pracovní dobou technika a jeho kalendářem; nelze rezervovat těsně před návštěvou.</p>
     <h3 style="color:var(--cyan-deep)">Systém hlásí, že účet čeká na schválení.</h3>
-    <p>Ověřte e-mail (odkaz z registrace) a vyčkejte na aktivaci – obvykle týž pracovní den. Do té doby se na Nástěnce nezobrazuje tlačítko + Nová rezervace.</p>
+    <p>Ověřte e-mail (odkaz z registrace) a vyčkejte na aktivaci – obvykle týž pracovní den. Do té doby se tlačítko + Nová rezervace nezobrazuje.</p>
     <h3 style="color:var(--cyan-deep)">Chci přidat kolegyni do ordinace.</h3>
-    <p>Vlastník ji pozve v menu <b>Ordinace a účty</b> → blok <b>Tým</b> (viz kapitola 5), nebo se kolegyně zaregistruje se stejným IČO a připojí se k vaší ordinaci.</p>
+    <p>Vlastník ji pozve v menu <b>Ordinace a účty</b> → blok <b>Tým</b> (kapitola 5), nebo se kolegyně zaregistruje se stejným IČO a připojí se k vaší ordinaci.</p>
     <h3 style="color:var(--cyan-deep)">Změnila se adresa ordinace.</h3>
-    <p>Vlastník ji upraví nebo přidá novou v menu <b>Ordinace a účty</b> → blok <b>Místa výkonu</b> (viz kapitola 5).</p>
+    <p>Vlastník ji upraví nebo přidá novou v menu <b>Ordinace a účty</b> → blok <b>Místa výkonu</b> (kapitola 5).</p>
     <h3 style="color:var(--cyan-deep)">Chci mít termín v kalendáři v telefonu.</h3>
-    <p>Na Nástěnce klikněte u nejbližšího výjezdu na <span class="btn o">Přidat do kalendáře</span> – stáhne se soubor, který otevřete v kalendáři.</p>
-
+    <p>Na Nástěnce klikněte u nejbližšího výjezdu na <span class="btn o">Přidat do kalendáře</span>, nebo totéž v Detailu rezervace.</p>
     <div class="box info" style="margin-top:6mm"><div class="t">Tip</div>
-      Každý člen týmu by měl mít vlastní e-mail a přihlášení – nesdílejte hesla. Při odchodu kolegy ho jednoduše odeberte.</div>
+      Každý člen týmu by měl mít vlastní e-mail a přihlášení – nesdílejte hesla. Při odchodu kolegy ho jednoduše odeberte. Používejte e-mail, který pravidelně čtete – chodí na něj potvrzení i odkazy pro přihlášení.</div>
     <div class="box dark" style="margin-top:5mm"><div class="t">Potřebujete pomoc?</div>
       Zavolejte na <b>+420 733 240 842</b> (Po–Pá 9:00–17:00) nebo napište na <b>info@dentalkeramika.cz</b>. Kontakty najdete také v levém menu portálu.</div>
   </div>

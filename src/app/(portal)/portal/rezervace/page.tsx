@@ -127,7 +127,7 @@ export default async function ReservaceListPage({
             )}
           </div>
         ) : (
-          <div className="bg-white rounded-xl border divide-y overflow-hidden" style={{ borderColor: "var(--line)" }}>
+          <div className="bg-white rounded-xl border divide-y divide-[var(--line)] overflow-hidden" style={{ borderColor: "var(--line)" }}>
             {list.map(({ reservation: r, service, location }) => {
               const st = STATUS[r.status] ?? STATUS.pending;
               const canAct = ["pending", "confirmed", "rescheduled"].includes(r.status) &&
