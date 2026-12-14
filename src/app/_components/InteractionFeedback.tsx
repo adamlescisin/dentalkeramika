@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 
 const CONTROL = "button, a, [role='button'], input[type='submit']";
 const NAV_TIMEOUT_MS = 12000;
@@ -18,6 +18,8 @@ function isBackgroundRequest(input: RequestInfo | URL, init?: RequestInit): bool
 // navigation or API requests it started are in flight, and shows a top progress bar.
 export function InteractionFeedback() {
   const pathname = usePathname();
+  // Query-only navigations (filters, calendar days) keep the pathname, so watch the search too.
+  const search = useSearchParams().toString();
   const [inflight, setInflight] = useState(0);
   const [navigating, setNavigating] = useState(false);
   const armed = useRef<HTMLElement | null>(null);
@@ -112,7 +114,7 @@ export function InteractionFeedback() {
     if (navTimer.current) { clearTimeout(navTimer.current); navTimer.current = null; }
   }
 
-  useEffect(() => { endNav(); }, [pathname]);
+  useEffect(() => { endNav(); }, [pathname, search]);
 
   const busy = navigating || inflight > 0;
 

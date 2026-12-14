@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import Script from "next/script";
+import { Suspense } from "react";
 import { InteractionFeedback } from "./_components/InteractionFeedback";
 import { ServiceWorkerRegister } from "./_components/ServiceWorkerRegister";
 import "./globals.css";
@@ -41,7 +42,9 @@ export default function RootLayout({
   return (
     <html lang="cs" className={archivo.variable}>
       <body className="min-h-screen">
-        <InteractionFeedback />
+        <Suspense fallback={null}>
+          <InteractionFeedback />
+        </Suspense>
         <ServiceWorkerRegister />
         {children}
         <Script
