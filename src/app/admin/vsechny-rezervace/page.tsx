@@ -11,6 +11,7 @@ import {
   dk_technicians,
 } from "../../../../db/schema";
 import { and, asc, desc, eq, gte, lt, ne, type SQL } from "drizzle-orm";
+import { HeatLegend, MONTHS_CS, WEEKDAYS_CS, heatStyle, pragueDate, shiftDay, weekdayIndex } from "../_components/calendar";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Všechny rezervace" };
@@ -68,8 +69,24 @@ export default async function VsechnyRezervacePage({
   const one = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
   const practice = one("ordinace");
   const status = one("stav") || "active";
-  const from = one("od");
-  const to = one("do");
+  const calendar = one("zobrazeni") === "kalendar";
+  const today = pragueDate(new Date());
+  const month = /^\d{4}-\d{2}$/.test(one("mesic")) ? one("mesic") : today.slice(0, 7);
+  const monthStart = `${month}-01`;
+  const nextMonthStart = (() => {
+    const [y, m] = month.split("-").map(Number);
+    return new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10);
+  })();
+  const prevMonth = (() => {
+    const [y, m] = month.split("-").map(Number);
+    return new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 7);
+  })();
+  const selectedDay = /^\d{4}-\d{2}-\d{2}$/.test(one("den")) && one("den").startsWith(month)
+    ? one("den")
+    : today.startsWith(month) ? today : "";
+  // In calendar mode the visible month replaces the od/do filter.
+  const from = calendar ? monthStart : one("od");
+  const to = calendar ? shiftDay(nextMonthStart, -1) : one("do");
 
   const conditions: SQL[] = [];
   if (practice) conditions.push(eq(dk_reservations.account_id, practice));
@@ -115,12 +132,37 @@ export default async function VsechnyRezervacePage({
       .leftJoin(dk_technicians, eq(dk_technicians.id, dk_reservations.technician_id))
       .where(conditions.length ? and(...conditions) : undefined)
       .orderBy(fromDt ? asc(dk_reservations.starts_at) : desc(dk_reservations.starts_at))
-      .limit(LIMIT + 1),
+      .limit(calendar ? 5000 : LIMIT + 1),
   ]);
 
-  const truncated = rows.length > LIMIT;
+  const truncated = !calendar && rows.length > LIMIT;
   const list = truncated ? rows.slice(0, LIMIT) : rows;
-  const hasFilters = !!(practice || from || to || status !== "active");
+  const hasFilters = !!(practice || (!calendar && (from || to)) || status !== "active");
+
+  // Calendar mode: group the month's reservations by Prague day.
+  const byDay = new Map<string, typeof rows>();
+  if (calendar) for (const r of rows) {
+    const d = pragueDate(r.starts_at);
+    if (!byDay.has(d)) byDay.set(d, []);
+    byDay.get(d)!.push(r);
+  }
+  const countable = (rs: typeof rows) => rs.filter((r) => r.status !== "cancelled" && r.status !== "rejected").length;
+  const monthMax = Math.max(0, ...[...byDay.values()].map(countable));
+  const monthDays: (string | null)[] = [];
+  if (calendar) {
+    for (let i = 0; i < weekdayIndex(monthStart); i++) monthDays.push(null);
+    for (let d = monthStart; d < nextMonthStart; d = shiftDay(d, 1)) monthDays.push(d);
+    while (monthDays.length % 7) monthDays.push(null);
+  }
+  const qs = (extra: Record<string, string>) => {
+    const p = new URLSearchParams();
+    if (practice) p.set("ordinace", practice);
+    if (status !== "active") p.set("stav", status);
+    for (const [k, v] of Object.entries(extra)) if (v) p.set(k, v);
+    return `/admin/vsechny-rezervace?${p.toString()}`;
+  };
+  const dayList = selectedDay ? byDay.get(selectedDay) ?? [] : [];
+  const [mY, mM] = month.split("-").map(Number);
 
   const inputCls = "border rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2";
   const inputStyle = { borderColor: "var(--line)", color: "var(--ink)" };
@@ -134,21 +176,34 @@ export default async function VsechnyRezervacePage({
           <h1 className="text-2xl font-bold mt-3 mb-1" style={{ color: "var(--ink)", fontVariationSettings: "'wdth' 112" }}>
             Všechny rezervace
           </h1>
-          <p className="text-sm" style={{ color: "#6b7f8a" }}>
+          {!calendar && <p className="text-sm" style={{ color: "#6b7f8a" }}>
             {list.length === 0 ? "Žádné rezervace neodpovídají filtru." : `Zobrazeno ${list.length}${truncated ? ` (prvních ${LIMIT} — zužte filtr)` : ""} rezervací.`}
-          </p>
+          </p>}
+          {/* View switch */}
+          <div className="inline-flex mt-4 rounded-lg border bg-white p-0.5 text-sm font-medium" style={{ borderColor: "var(--line)" }}>
+            {[
+              { on: !calendar, label: "Seznam", href: qs({}) },
+              { on: calendar, label: "Kalendář", href: qs({ zobrazeni: "kalendar", mesic: month }) },
+            ].map((v) => (
+              <Link key={v.label} href={v.href} aria-current={v.on ? "page" : undefined}
+                className="px-4 py-1.5 rounded-md"
+                style={v.on ? { background: "var(--cyan)", color: "#fff" } : { color: "#6b7f8a" }}>
+                {v.label}
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* Filters */}
         <form method="GET" className="bg-white rounded-xl border p-4 flex flex-wrap items-end gap-3" style={{ borderColor: "var(--line)" }}>
-          <div className="flex flex-col gap-1 min-w-[200px] flex-1">
+          <div className="flex flex-col gap-1 min-w-[200px] flex-1 max-sm:min-w-full">
             <label htmlFor="f-ordinace" className={labelCls} style={{ color: "#6b7f8a" }}>Ordinace</label>
             <select id="f-ordinace" name="ordinace" defaultValue={practice} className={inputCls} style={inputStyle}>
               <option value="">Všechny ordinace</option>
               {accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
             </select>
           </div>
-          <div className="flex flex-col gap-1 min-w-[180px]">
+          <div className="flex flex-col gap-1 min-w-[180px] max-sm:min-w-full">
             <label htmlFor="f-stav" className={labelCls} style={{ color: "#6b7f8a" }}>Stav</label>
             <select id="f-stav" name="stav" defaultValue={status} className={inputCls} style={inputStyle}>
               <option value="active">Vše kromě zrušených</option>
@@ -156,6 +211,9 @@ export default async function VsechnyRezervacePage({
               {Object.entries(STATUS_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
           </div>
+          {calendar && <input type="hidden" name="zobrazeni" value="kalendar" />}
+          {calendar && <input type="hidden" name="mesic" value={month} />}
+          {!calendar && <>
           <div className="flex flex-col gap-1">
             <label htmlFor="f-od" className={labelCls} style={{ color: "#6b7f8a" }}>Termín od</label>
             <input id="f-od" type="date" name="od" defaultValue={from} className={inputCls} style={inputStyle} />
@@ -164,20 +222,113 @@ export default async function VsechnyRezervacePage({
             <label htmlFor="f-do" className={labelCls} style={{ color: "#6b7f8a" }}>Termín do</label>
             <input id="f-do" type="date" name="do" defaultValue={to} className={inputCls} style={inputStyle} />
           </div>
+          </>}
           <div className="flex gap-2">
             <button type="submit" className="px-4 py-2 rounded-lg text-sm font-semibold text-white" style={{ background: "var(--cyan)" }}>
               Filtrovat
             </button>
             {hasFilters && (
-              <Link href="/admin/vsechny-rezervace" className="px-4 py-2 rounded-lg text-sm border bg-white" style={{ borderColor: "var(--line)", color: "#6b7f8a" }}>
+              <Link href={calendar ? `/admin/vsechny-rezervace?zobrazeni=kalendar&mesic=${month}` : "/admin/vsechny-rezervace"} className="px-4 py-2 rounded-lg text-sm border bg-white" style={{ borderColor: "var(--line)", color: "#6b7f8a" }}>
                 Zrušit filtry
               </Link>
             )}
           </div>
         </form>
 
+        {/* Calendar */}
+        {calendar && (
+          <div className="flex flex-col gap-4">
+            <div className="bg-white rounded-xl border p-3 sm:p-4" style={{ borderColor: "var(--line)" }}>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <Link href={qs({ zobrazeni: "kalendar", mesic: prevMonth })} aria-label="Předchozí měsíc"
+                  className="w-10 h-10 inline-flex items-center justify-center rounded-lg border text-lg" style={{ borderColor: "var(--line)", color: "var(--ink)" }}>‹</Link>
+                <div className="text-center">
+                  <p className="font-bold" style={{ color: "var(--ink)", fontVariationSettings: "'wdth' 112" }}>{MONTHS_CS[mM - 1]} {mY}</p>
+                  {!today.startsWith(month) && (
+                    <Link href={qs({ zobrazeni: "kalendar" })} className="text-xs" style={{ color: "var(--cyan-deep)" }}>Dnes</Link>
+                  )}
+                </div>
+                <Link href={qs({ zobrazeni: "kalendar", mesic: nextMonthStart.slice(0, 7) })} aria-label="Další měsíc"
+                  className="w-10 h-10 inline-flex items-center justify-center rounded-lg border text-lg" style={{ borderColor: "var(--line)", color: "var(--ink)" }}>›</Link>
+              </div>
+              <div className="grid grid-cols-7 gap-1 sm:gap-1.5 mb-1">
+                {WEEKDAYS_CS.map((w) => (
+                  <div key={w} className="text-center text-[11px] font-semibold uppercase" style={{ color: "#9aacb8", letterSpacing: "0.05em" }}>{w}</div>
+                ))}
+              </div>
+              <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
+                {monthDays.map((d, i) => {
+                  if (!d) return <div key={`b${i}`} />;
+                  const rs = byDay.get(d) ?? [];
+                  const n = countable(rs);
+                  const st = heatStyle(n, monthMax);
+                  const sel = d === selectedDay;
+                  return (
+                    <Link key={d} href={qs({ zobrazeni: "kalendar", mesic: month, den: d })} scroll={false}
+                      className="rounded-lg border flex flex-col items-stretch p-1 sm:p-1.5 min-h-[48px] sm:min-h-[92px] overflow-hidden"
+                      style={{ ...st, outline: sel ? "2px solid var(--ink)" : undefined, outlineOffset: sel ? 1 : undefined }}>
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-xs tabular-nums" style={{ fontWeight: d === today ? 800 : 500, textDecoration: d === today ? "underline" : undefined }}>
+                          {Number(d.slice(8))}
+                        </span>
+                        {n > 0 && <span className="text-sm sm:text-xs font-bold tabular-nums">{n}</span>}
+                      </div>
+                      {/* Short entries — tablets/desktop only */}
+                      <div className="hidden sm:flex flex-col gap-0.5 mt-1">
+                        {rs.filter((r) => r.status !== "cancelled" && r.status !== "rejected").slice(0, 3).map((r) => (
+                          <span key={r.id} className="text-[10px] leading-tight truncate">
+                            <b className="tabular-nums">{fmtTime(r.starts_at)}</b> {r.account_name}
+                          </span>
+                        ))}
+                        {n > 3 && <span className="text-[10px] leading-tight opacity-80">+{n - 3} další</span>}
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+              <div className="flex justify-end mt-3"><HeatLegend max={monthMax} /></div>
+            </div>
+
+            {/* Selected day */}
+            {selectedDay && (
+              <div className="flex flex-col gap-2">
+                <p className="text-sm font-semibold" style={{ color: "var(--ink)" }}>
+                  {fmtDay(new Date(`${selectedDay}T12:00:00Z`))} — {dayList.length === 0 ? "žádné rezervace" : `${dayList.length} ${dayList.length === 1 ? "rezervace" : dayList.length < 5 ? "rezervace" : "rezervací"}`}
+                </p>
+                {dayList.map((r) => {
+                  const st = STATUS_COLORS[r.status] ?? { bg: "#f5f5f5", color: "#4a5a66" };
+                  const inactive = r.status === "cancelled" || r.status === "rejected";
+                  return (
+                    <div key={r.id} className="bg-white rounded-xl border p-3 sm:p-4 flex gap-3" style={{ borderColor: "var(--line)", opacity: inactive ? 0.65 : 1 }}>
+                      <div className="w-14 shrink-0 tabular-nums">
+                        <p className="font-bold" style={{ color: "var(--ink)" }}>{fmtTime(r.starts_at)}</p>
+                        <p className="text-xs" style={{ color: "#6b7f8a" }}>{fmtTime(r.ends_at)}</p>
+                      </div>
+                      <div className="min-w-0 flex-1 flex flex-col gap-0.5">
+                        <div className="flex items-start justify-between gap-2">
+                          <Link href={`/admin/ordinace/${r.account_id}`} className="font-semibold leading-snug" style={{ color: "var(--cyan-deep)" }}>{r.account_name}</Link>
+                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap" style={{ background: st.bg, color: st.color }}>
+                            {STATUS_LABELS[r.status] ?? r.status}
+                          </span>
+                        </div>
+                        <p className="text-sm" style={{ color: "var(--ink)" }}>{r.service_name}{r.technician_name ? ` · ${r.technician_name}` : ""}</p>
+                        <p className="text-xs" style={{ color: "#6b7f8a" }}>{r.location_street}, {r.location_city}</p>
+                        <p className="text-xs" style={{ color: "#6b7f8a" }}>
+                          {r.requester_name} · <a href={`tel:${r.requester_phone.replace(/\s/g, "")}`} style={{ color: "var(--cyan-deep)" }}>{r.requester_phone}</a>
+                        </p>
+                        {r.patient_name && <p className="text-xs" style={{ color: "#4a5f6a" }}>Pacient: {r.patient_name}</p>}
+                        {r.note && <p className="text-xs break-words" style={{ color: "#4a5f6a" }}>Poznámka: {r.note}</p>}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
         {/* List */}
-        {list.length > 0 && (
+        {!calendar && list.length > 0 && (
           <div className="bg-white rounded-xl border overflow-x-auto" style={{ borderColor: "var(--line)" }}>
             <table className="w-full text-sm" style={{ minWidth: 960 }}>
               <thead>
