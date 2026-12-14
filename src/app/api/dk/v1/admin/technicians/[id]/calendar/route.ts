@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "../../../../../../../../../db";
 import { dk_technicians } from "../../../../../../../../../db/schema";
 import { eq } from "drizzle-orm";
-import { getAdminSession } from "../../../../../../../../lib/admin-auth";
+import { getFullAdminSession } from "../../../../../../../../lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +10,7 @@ export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  if (!await getAdminSession()) return NextResponse.json({ error: "K této akci nemáte oprávnění." }, { status: 403 });
+  if (!await getFullAdminSession()) return NextResponse.json({ error: "K této akci nemáte oprávnění." }, { status: 403 });
 
   const { id } = await params;
   const body = await req.json().catch(() => ({}));

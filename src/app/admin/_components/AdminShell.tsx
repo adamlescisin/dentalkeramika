@@ -4,22 +4,34 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ReactNode, useEffect, useState } from "react";
 
-const NAV: ({ href: string; label: string; exact?: boolean } | null)[] = [
+// fullOnly: hidden from restricted admins (ADMIN_LIMITED_EMAILS).
+const NAV: ({ href: string; label: string; exact?: boolean; fullOnly?: boolean } | null)[] = [
   { href: "/admin",              label: "Přehled",              exact: true },
-  { href: "/admin/technici",     label: "Technici" },
-  { href: "/admin/kalendar",     label: "Google Kalendář" },
+  { href: "/admin/technici",     label: "Technici", fullOnly: true },
+  { href: "/admin/kalendar",     label: "Google Kalendář", fullOnly: true },
   { href: "/admin/pracovni-doba",label: "Pracovní doba" },
   { href: "/admin/sluzby",       label: "Služby" },
   { href: "/admin/ordinace",     label: "Ordinace" },
   { href: "/admin/vsechny-rezervace", label: "Všechny rezervace" },
   { href: "/admin/rezervace",    label: "Čekající rezervace" },
-  { href: "/admin/migrace",      label: "Migrace rezervací" },
+  { href: "/admin/migrace",      label: "Migrace rezervací", fullOnly: true },
   null,
   { href: "/admin/nastaveni",    label: "Nastavení" },
 ];
 
 export function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  // Restricted items stay hidden until we know this is a full admin.
+  const [isFull, setIsFull] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/dk/v1/admin/me")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (alive) setIsFull(d?.role === "full"); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  const nav = NAV.filter((n) => n === null || !n.fullOnly || isFull);
   // The menu is open only for the route it was opened on, so navigating closes it.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const menuOpen = openOn === pathname;
@@ -31,7 +43,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
 
-  const current = NAV.find((n) => n && isActive(n.href, n.exact));
+  const current = nav.find((n) => n && isActive(n.href, n.exact));
 
   function isActive(href: string, exact?: boolean) {
     if (exact) return pathname === href;
@@ -239,7 +251,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <span>Administrace</span>
           </div>
           <nav className="admin-nav">
-            {NAV.map((item, i) =>
+            {nav.map((item, i) =>
               item === null ? (
                 <hr key={i} className="admin-nav-sep" />
               ) : (

@@ -67,6 +67,15 @@ Copy `.env.example` to `.env.local` and fill in values. Never commit `.env.local
 
 Notification e-mails (onboarding/team invites, reservation confirmation/pending/change, GCal-driven change e-mails, weekly digest) are **off unless `EMAIL_NOTIFICATIONS_ENABLED=true`**. Suppressed sends are logged as `[email] suppressed …`. Verification, magic-link and password-reset e-mails are always sent (users can't log in without them). See `send()` in `src/lib/email.ts`.
 
+## Admin access levels
+
+Configured by env var (comma-separated e-mails; each must be an existing, verified `dk_users` login):
+
+- `ADMIN_EMAIL` — full admin. Also the recipient of the weekly digest, so keep it a single address.
+- `ADMIN_LIMITED_EMAILS` — restricted admin: everything except reservation migration, technicians and Google Calendar.
+
+`getAdminSession()` (any admin, returns `adminRole`) vs `getFullAdminSession()` in `src/lib/admin-auth.ts`. Restricted pages (`/admin/technici`, `/admin/kalendar`, `/admin/migrace`) have a server `page.tsx` that redirects limited admins; their APIs use `getFullAdminSession()`. The menu hides them via `GET /api/dk/v1/admin/me`.
+
 ## Legacy reservation import (Bookly)
 
 Admin wizard at `/admin/migrace` (requires `db/migrations/0004_legacy_migration.sql`). CSV parsing/mapping in `src/lib/legacy-csv.ts` (shared by browser and server); API in `src/app/api/dk/v1/admin/migration/{context,import}`.

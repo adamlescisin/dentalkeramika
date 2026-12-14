@@ -9,9 +9,9 @@ import { TwoWeekHeat, pragueDate, pragueMidnight, shiftDay } from "./_components
 
 export const dynamic = "force-dynamic";
 
-const SECTIONS = [
-  { href: "/admin/technici",     label: "Technici",            desc: "Správa techniků a jejich aktivace" },
-  { href: "/admin/kalendar",     label: "Google Kalendář",     desc: "Propojení kalendářů techniků" },
+const SECTIONS: { href: string; label: string; desc: string; fullOnly?: boolean }[] = [
+  { href: "/admin/technici",     label: "Technici",            desc: "Správa techniků a jejich aktivace", fullOnly: true },
+  { href: "/admin/kalendar",     label: "Google Kalendář",     desc: "Propojení kalendářů techniků", fullOnly: true },
   { href: "/admin/pracovni-doba",label: "Pracovní doba",       desc: "Dostupné hodiny každého technika" },
   { href: "/admin/sluzby",       label: "Služby",              desc: "CRUD ceníku, délky a příznaků" },
   { href: "/admin/ordinace",     label: "Ordinace",            desc: "Schvalování a správa klientských účtů" },
@@ -103,7 +103,7 @@ export default async function AdminPage() {
         <div>
           <p className="text-sm font-semibold mb-4" style={{ color: "#6b7f8a" }}>Sekce</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 max-w-3xl">
-            {SECTIONS.map((s) => (
+            {SECTIONS.filter((s) => !s.fullOnly || session.adminRole === "full").map((s) => (
               <Link
                 key={s.href}
                 href={s.href}

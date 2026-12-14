@@ -6,10 +6,10 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { getAuthorizationUrl } from "../../../../../lib/google-calendar";
-import { getAdminSession } from "../../../../../lib/admin-auth";
+import { getFullAdminSession } from "../../../../../lib/admin-auth";
 
 export async function GET(req: NextRequest) {
-  const session = await getAdminSession();
+  const session = await getFullAdminSession();
   if (!session) return NextResponse.redirect(new URL("/admin/prihlasit", req.url));
 
   const technicianId = req.nextUrl.searchParams.get("technician_id");

@@ -19,13 +19,13 @@ import {
   dk_legacy_mappings,
 } from "../../../../../../../../db/schema";
 import { and, asc, eq, inArray, isNotNull, ne, sql } from "drizzle-orm";
-import { getAdminSession } from "../../../../../../../lib/admin-auth";
+import { getFullAdminSession } from "../../../../../../../lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
-  if (!(await getAdminSession())) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!(await getFullAdminSession())) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const body = (await req.json().catch(() => ({}))) as { legacyIds?: unknown };
   const legacyIds = Array.isArray(body.legacyIds)

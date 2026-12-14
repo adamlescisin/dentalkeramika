@@ -26,7 +26,7 @@ import {
   dk_legacy_mappings,
 } from "../../../../../../../../db/schema";
 import { and, eq, gt, inArray, lt, ne, notInArray, sql } from "drizzle-orm";
-import { getAdminSession } from "../../../../../../../lib/admin-auth";
+import { getFullAdminSession } from "../../../../../../../lib/admin-auth";
 import {
   normaliseLocalDateTime,
   pragueLocalToUtc,
@@ -70,7 +70,7 @@ const fmt = (d: Date) =>
   d.toLocaleString("cs-CZ", { timeZone: "Europe/Prague", day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
 export async function POST(req: NextRequest) {
-  const session = await getAdminSession();
+  const session = await getFullAdminSession();
   if (!session) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const body = (await req.json().catch(() => ({}))) as Body;
