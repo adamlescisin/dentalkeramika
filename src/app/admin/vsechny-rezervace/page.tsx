@@ -12,30 +12,14 @@ import {
 } from "../../../../db/schema";
 import { and, asc, desc, eq, gte, lt, ne, type SQL } from "drizzle-orm";
 import { HeatLegend, MONTHS_CS, WEEKDAYS_CS, heatStyle, pragueDate, shiftDay, weekdayIndex } from "../_components/calendar";
+import { STATUS_LABELS, fmtDay, fmtTime } from "../_components/reservation-format";
+import { ReservationManager } from "./ReservationManager";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Všechny rezervace" };
 
 const LIMIT = 500;
 
-const STATUS_LABELS: Record<string, string> = {
-  pending: "Čeká na potvrzení",
-  confirmed: "Potvrzeno",
-  rescheduled: "Přeloženo",
-  cancelled: "Zrušeno",
-  completed: "Dokončeno",
-  no_show: "Nedostavil se",
-  rejected: "Odmítnuto",
-};
-const STATUS_COLORS: Record<string, { bg: string; color: string }> = {
-  pending: { bg: "#fffbea", color: "#7a5200" },
-  confirmed: { bg: "#f0faf5", color: "#1a6b3c" },
-  rescheduled: { bg: "#e8f6fa", color: "#046B87" },
-  cancelled: { bg: "#fff5f5", color: "#7a1a1a" },
-  completed: { bg: "#f0f4ff", color: "#1a3a7a" },
-  no_show: { bg: "#fff5f5", color: "#7a1a1a" },
-  rejected: { bg: "#fff5f5", color: "#7a1a1a" },
-};
 type ReservationStatus = typeof dk_reservations.$inferSelect.status;
 
 /** UTC instant of 00:00 Europe/Prague on a YYYY-MM-DD date. */
@@ -48,13 +32,6 @@ function pragueMidnight(dateStr: string): Date | null {
     new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Prague", hour: "2-digit", hour12: false }).format(utcMidnight)
   ) % 24;
   return new Date(utcMidnight.getTime() - hour * 3600_000);
-}
-
-function fmtDay(d: Date) {
-  return d.toLocaleDateString("cs-CZ", { timeZone: "Europe/Prague", weekday: "short", day: "numeric", month: "numeric", year: "numeric" });
-}
-function fmtTime(d: Date) {
-  return d.toLocaleTimeString("cs-CZ", { timeZone: "Europe/Prague", hour: "2-digit", minute: "2-digit" });
 }
 
 export default async function VsechnyRezervacePage({
@@ -295,96 +272,14 @@ export default async function VsechnyRezervacePage({
                 <p className="text-sm font-semibold" style={{ color: "var(--ink)" }}>
                   {fmtDay(new Date(`${selectedDay}T12:00:00Z`))} — {dayList.length === 0 ? "žádné rezervace" : `${dayList.length} ${dayList.length === 1 ? "rezervace" : dayList.length < 5 ? "rezervace" : "rezervací"}`}
                 </p>
-                {dayList.map((r) => {
-                  const st = STATUS_COLORS[r.status] ?? { bg: "#f5f5f5", color: "#4a5a66" };
-                  const inactive = r.status === "cancelled" || r.status === "rejected";
-                  return (
-                    <div key={r.id} className="bg-white rounded-xl border p-3 sm:p-4 flex gap-3" style={{ borderColor: "var(--line)", opacity: inactive ? 0.65 : 1 }}>
-                      <div className="w-14 shrink-0 tabular-nums">
-                        <p className="font-bold" style={{ color: "var(--ink)" }}>{fmtTime(r.starts_at)}</p>
-                        <p className="text-xs" style={{ color: "#6b7f8a" }}>{fmtTime(r.ends_at)}</p>
-                      </div>
-                      <div className="min-w-0 flex-1 flex flex-col gap-0.5">
-                        <div className="flex items-start justify-between gap-2">
-                          <Link href={`/admin/ordinace/${r.account_id}`} className="font-semibold leading-snug" style={{ color: "var(--cyan-deep)" }}>{r.account_name}</Link>
-                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap" style={{ background: st.bg, color: st.color }}>
-                            {STATUS_LABELS[r.status] ?? r.status}
-                          </span>
-                        </div>
-                        <p className="text-sm" style={{ color: "var(--ink)" }}>{r.service_name}{r.technician_name ? ` · ${r.technician_name}` : ""}</p>
-                        <p className="text-xs" style={{ color: "#6b7f8a" }}>{r.location_street}, {r.location_city}</p>
-                        <p className="text-xs" style={{ color: "#6b7f8a" }}>
-                          {r.requester_name} · <a href={`tel:${r.requester_phone.replace(/\s/g, "")}`} style={{ color: "var(--cyan-deep)" }}>{r.requester_phone}</a>
-                        </p>
-                        {r.patient_name && <p className="text-xs" style={{ color: "#4a5f6a" }}>Pacient: {r.patient_name}</p>}
-                        {r.note && <p className="text-xs break-words" style={{ color: "#4a5f6a" }}>Poznámka: {r.note}</p>}
-                      </div>
-                    </div>
-                  );
-                })}
+                {dayList.length > 0 && <ReservationManager variant="day" rows={dayList} />}
               </div>
             )}
           </div>
         )}
 
         {/* List */}
-        {!calendar && list.length > 0 && (
-          <div className="bg-white rounded-xl border overflow-x-auto" style={{ borderColor: "var(--line)" }}>
-            <table className="w-full text-sm" style={{ minWidth: 960 }}>
-              <thead>
-                <tr className="text-left text-xs uppercase" style={{ color: "#6b7f8a", letterSpacing: "0.05em", background: "var(--porcelain)" }}>
-                  <th className="px-4 py-3 font-semibold">Termín</th>
-                  <th className="px-4 py-3 font-semibold">Ordinace a adresa</th>
-                  <th className="px-4 py-3 font-semibold">Služba / technik</th>
-                  <th className="px-4 py-3 font-semibold">Objednal</th>
-                  <th className="px-4 py-3 font-semibold">Detaily</th>
-                  <th className="px-4 py-3 font-semibold">Stav</th>
-                </tr>
-              </thead>
-              <tbody>
-                {list.map((r) => {
-                  const st = STATUS_COLORS[r.status] ?? { bg: "#f5f5f5", color: "#4a5a66" };
-                  const inactive = r.status === "cancelled" || r.status === "rejected";
-                  return (
-                    <tr key={r.id} className="align-top border-t" style={{ borderColor: "var(--line)", opacity: inactive ? 0.65 : 1 }}>
-                      <td className="px-4 py-3 whitespace-nowrap">
-                        <p className="font-semibold tabular-nums" style={{ color: "var(--ink)" }}>{fmtDay(r.starts_at)}</p>
-                        <p className="text-xs tabular-nums" style={{ color: "#6b7f8a" }}>{fmtTime(r.starts_at)}–{fmtTime(r.ends_at)}</p>
-                      </td>
-                      <td className="px-4 py-3">
-                        <Link href={`/admin/ordinace/${r.account_id}`} className="font-semibold" style={{ color: "var(--cyan-deep)" }}>
-                          {r.account_name}
-                        </Link>
-                        <p className="text-xs" style={{ color: "var(--ink)" }}>{r.location_label}</p>
-                        <p className="text-xs" style={{ color: "#6b7f8a" }}>{r.location_street}, {r.location_zip} {r.location_city}</p>
-                      </td>
-                      <td className="px-4 py-3">
-                        <p style={{ color: "var(--ink)" }}>{r.service_name}</p>
-                        <p className="text-xs" style={{ color: "#6b7f8a" }}>{r.technician_name ?? "—"}</p>
-                      </td>
-                      <td className="px-4 py-3">
-                        <p style={{ color: "var(--ink)" }}>{r.requester_name}</p>
-                        <a href={`tel:${r.requester_phone.replace(/\s/g, "")}`} className="text-xs" style={{ color: "var(--cyan-deep)" }}>{r.requester_phone}</a>
-                      </td>
-                      <td className="px-4 py-3 text-xs" style={{ color: "#4a5f6a", maxWidth: 280 }}>
-                        {r.patient_name && <p>Pacient: <span style={{ color: "var(--ink)" }}>{r.patient_name}</span></p>}
-                        {r.note && <p className="break-words">Poznámka: {r.note}</p>}
-                        {r.cancel_reason && <p className="break-words" style={{ color: "var(--status-cancelled)" }}>Důvod: {r.cancel_reason}</p>}
-                        {r.reschedule_count > 0 && <p>Přeloženo {r.reschedule_count}×</p>}
-                        <p style={{ color: "#9aacb8" }}>Vytvořeno {fmtDay(r.created_at)}</p>
-                      </td>
-                      <td className="px-4 py-3">
-                        <span className="text-xs font-semibold px-2.5 py-1 rounded-full whitespace-nowrap" style={{ background: st.bg, color: st.color }}>
-                          {STATUS_LABELS[r.status] ?? r.status}
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
+        {!calendar && list.length > 0 && <ReservationManager variant="list" rows={list} />}
       </div>
     </AdminShell>
   );
